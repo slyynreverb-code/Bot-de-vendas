@@ -9,7 +9,7 @@ import { ServerUpdateService } from '../src/modules/discord-update/service.js';
 import { RemoteUpdateService } from '../src/modules/discord-update/remote.js';
 import { persistState } from '../src/modules/server-setup/storage.js';
 import { channelBody, roleBody, type Snapshot, type Transport } from '../src/modules/server-setup/engine.js';
-import { access, bits, overwrites, type Json } from '../src/modules/server-setup/policy.js';
+import { access, bits, channelPermissions, overwrites, type Json } from '../src/modules/server-setup/policy.js';
 
 const guildId = '1566968913449848984';
 const botId = '1566929759571673229';
@@ -486,8 +486,23 @@ test('lote remoto reorganiza os canais aprovados reaproveitando os IDs salvos', 
   const client = feedback.permission_overwrites.find((rule: Json)=>rule.id===env.ids['role-20']);
   assert.ok(has(client.allow,'SendMessages') && has(client.allow,'AttachFiles'));
   assert.ok(has(publicRule('channel-06-1').deny,'SendMessages'));
-  for (const key of ['category-11','category-08','category-12','channel-robux-gamepass'])
-    assert.deepEqual(channel(key).permission_overwrites,channel('category-robux').permission_overwrites);
+  const salesKeys = ['category-robux', 'category-11', 'category-08', 'category-12', 'category-09',
+    'category-10', 'category-cosmetics', 'category-07', 'category-combos'];
+  const sales = JSON.parse(manifest).categories.filter((c: Json) => salesKeys.includes(c.key));
+  assert.equal(sales.length, 9);
+  assert.equal(sales.flatMap((c: Json) => c.channels).length, 25);
+  const allowed = ['ViewChannel', 'ReadMessageHistory', 'AddReactions', 'AttachFiles', 'EmbedLinks',
+    'UseExternalEmojis', 'UseExternalStickers', 'BypassSlowmode', 'SendTTSMessages', 'SendVoiceMessages',
+    'SendMessagesInThreads'];
+  const denied = [...channelPermissions].filter(flag => !allowed.includes(flag));
+  for (const category of sales) {
+    for (const { key } of [category, ...category.channels]) {
+      assert.deepEqual(channel(key).permission_overwrites, channel('category-robux').permission_overwrites, key);
+      const { allow, deny } = publicRule(key);
+      assert.equal(allow, bits(allowed), key);
+      assert.equal(deny, bits(denied), key);
+    }
+  }
   assert.deepEqual(env.s.channels.find(channel => channel.id === existingTicketId), activeTicket);
   assert.deepEqual(await remote.preview().then(p=>p.actions), []);
 });

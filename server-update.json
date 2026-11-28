@@ -665,7 +665,56 @@
         "admin": "publish",
         "moderator": "inherit",
         "attendant": "publish"
-      }
+      },
+      "permissionOverrides": [
+        {
+          "role": "everyone",
+          "allow": [
+            "ViewChannel",
+            "ReadMessageHistory",
+            "AddReactions",
+            "AttachFiles",
+            "EmbedLinks",
+            "UseExternalEmojis",
+            "UseExternalStickers",
+            "BypassSlowmode",
+            "SendTTSMessages",
+            "SendVoiceMessages",
+            "SendMessagesInThreads"
+          ],
+          "deny": [
+            "ManageChannels",
+            "ManageRoles",
+            "ManageWebhooks",
+            "CreateInstantInvite",
+            "SendMessages",
+            "MentionEveryone",
+            "ManageMessages",
+            "PinMessages",
+            "SendPolls",
+            "CreatePublicThreads",
+            "CreatePrivateThreads",
+            "ManageThreads",
+            "UseApplicationCommands",
+            "UseExternalApps",
+            "UseEmbeddedActivities",
+            "Connect",
+            "Speak",
+            "Stream",
+            "UseVAD",
+            "PrioritySpeaker",
+            "MuteMembers",
+            "DeafenMembers",
+            "MoveMembers",
+            "UseSoundboard",
+            "UseExternalSounds",
+            "SetVoiceChannelStatus",
+            "RequestToSpeak",
+            "CreateEvents",
+            "ManageEvents"
+          ]
+        }
+      ]
     },
     {
       "key": "category-combos",
@@ -696,7 +745,56 @@
         "admin": "publish",
         "moderator": "inherit",
         "attendant": "publish"
-      }
+      },
+      "permissionOverrides": [
+        {
+          "role": "everyone",
+          "allow": [
+            "ViewChannel",
+            "ReadMessageHistory",
+            "AddReactions",
+            "AttachFiles",
+            "EmbedLinks",
+            "UseExternalEmojis",
+            "UseExternalStickers",
+            "BypassSlowmode",
+            "SendTTSMessages",
+            "SendVoiceMessages",
+            "SendMessagesInThreads"
+          ],
+          "deny": [
+            "ManageChannels",
+            "ManageRoles",
+            "ManageWebhooks",
+            "CreateInstantInvite",
+            "SendMessages",
+            "MentionEveryone",
+            "ManageMessages",
+            "PinMessages",
+            "SendPolls",
+            "CreatePublicThreads",
+            "CreatePrivateThreads",
+            "ManageThreads",
+            "UseApplicationCommands",
+            "UseExternalApps",
+            "UseEmbeddedActivities",
+            "Connect",
+            "Speak",
+            "Stream",
+            "UseVAD",
+            "PrioritySpeaker",
+            "MuteMembers",
+            "DeafenMembers",
+            "MoveMembers",
+            "UseSoundboard",
+            "UseExternalSounds",
+            "SetVoiceChannelStatus",
+            "RequestToSpeak",
+            "CreateEvents",
+            "ManageEvents"
+          ]
+        }
+      ]
     },
     {
       "key": "category-12",
@@ -745,7 +843,56 @@
         "admin": "publish",
         "moderator": "inherit",
         "attendant": "publish"
-      }
+      },
+      "permissionOverrides": [
+        {
+          "role": "everyone",
+          "allow": [
+            "ViewChannel",
+            "ReadMessageHistory",
+            "AddReactions",
+            "AttachFiles",
+            "EmbedLinks",
+            "UseExternalEmojis",
+            "UseExternalStickers",
+            "BypassSlowmode",
+            "SendTTSMessages",
+            "SendVoiceMessages",
+            "SendMessagesInThreads"
+          ],
+          "deny": [
+            "ManageChannels",
+            "ManageRoles",
+            "ManageWebhooks",
+            "CreateInstantInvite",
+            "SendMessages",
+            "MentionEveryone",
+            "ManageMessages",
+            "PinMessages",
+            "SendPolls",
+            "CreatePublicThreads",
+            "CreatePrivateThreads",
+            "ManageThreads",
+            "UseApplicationCommands",
+            "UseExternalApps",
+            "UseEmbeddedActivities",
+            "Connect",
+            "Speak",
+            "Stream",
+            "UseVAD",
+            "PrioritySpeaker",
+            "MuteMembers",
+            "DeafenMembers",
+            "MoveMembers",
+            "UseSoundboard",
+            "UseExternalSounds",
+            "SetVoiceChannelStatus",
+            "RequestToSpeak",
+            "CreateEvents",
+            "ManageEvents"
+          ]
+        }
+      ]
     },
     {
       "key": "category-09",
@@ -770,7 +917,56 @@
         "admin": "publish",
         "moderator": "inherit",
         "attendant": "publish"
-      }
+      },
+      "permissionOverrides": [
+        {
+          "role": "everyone",
+          "allow": [
+            "ViewChannel",
+            "ReadMessageHistory",
+            "AddReactions",
+            "AttachFiles",
+            "EmbedLinks",
+            "UseExternalEmojis",
+            "UseExternalStickers",
+            "BypassSlowmode",
+            "SendTTSMessages",
+            "SendVoiceMessages",
+            "SendMessagesInThreads"
+          ],
+          "deny": [
+            "ManageChannels",
+            "ManageRoles",
+            "ManageWebhooks",
+            "CreateInstantInvite",
+            "SendMessages",
+            "MentionEveryone",
+            "ManageMessages",
+            "PinMessages",
+            "SendPolls",
+            "CreatePublicThreads",
+            "CreatePrivateThreads",
+            "ManageThreads",
+            "UseApplicationCommands",
+            "UseExternalApps",
+            "UseEmbeddedActivities",
+            "Connect",
+            "Speak",
+            "Stream",
+            "UseVAD",
+            "PrioritySpeaker",
+            "MuteMembers",
+            "DeafenMembers",
+            "MoveMembers",
+            "UseSoundboard",
+            "UseExternalSounds",
+            "SetVoiceChannelStatus",
+            "RequestToSpeak",
+            "CreateEvents",
+            "ManageEvents"
+          ]
+        }
+      ]
     },
     {
       "key": "category-10",
@@ -795,7 +991,56 @@
         "admin": "publish",
         "moderator": "inherit",
         "attendant": "publish"
-      }
+      },
+      "permissionOverrides": [
+        {
+          "role": "everyone",
+          "allow": [
+            "ViewChannel",
+            "ReadMessageHistory",
+            "AddReactions",
+            "AttachFiles",
+            "EmbedLinks",
+            "UseExternalEmojis",
+            "UseExternalStickers",
+            "BypassSlowmode",
+            "SendTTSMessages",
+            "SendVoiceMessages",
+            "SendMessagesInThreads"
+          ],
+          "deny": [
+            "ManageChannels",
+            "ManageRoles",
+            "ManageWebhooks",
+            "CreateInstantInvite",
+            "SendMessages",
+            "MentionEveryone",
+            "ManageMessages",
+            "PinMessages",
+            "SendPolls",
+            "CreatePublicThreads",
+            "CreatePrivateThreads",
+            "ManageThreads",
+            "UseApplicationCommands",
+            "UseExternalApps",
+            "UseEmbeddedActivities",
+            "Connect",
+            "Speak",
+            "Stream",
+            "UseVAD",
+            "PrioritySpeaker",
+            "MuteMembers",
+            "DeafenMembers",
+            "MoveMembers",
+            "UseSoundboard",
+            "UseExternalSounds",
+            "SetVoiceChannelStatus",
+            "RequestToSpeak",
+            "CreateEvents",
+            "ManageEvents"
+          ]
+        }
+      ]
     },
     {
       "key": "category-cosmetics",
@@ -832,7 +1077,56 @@
           "position": 3
         }
       ],
-      "position": 17
+      "position": 17,
+      "permissionOverrides": [
+        {
+          "role": "everyone",
+          "allow": [
+            "ViewChannel",
+            "ReadMessageHistory",
+            "AddReactions",
+            "AttachFiles",
+            "EmbedLinks",
+            "UseExternalEmojis",
+            "UseExternalStickers",
+            "BypassSlowmode",
+            "SendTTSMessages",
+            "SendVoiceMessages",
+            "SendMessagesInThreads"
+          ],
+          "deny": [
+            "ManageChannels",
+            "ManageRoles",
+            "ManageWebhooks",
+            "CreateInstantInvite",
+            "SendMessages",
+            "MentionEveryone",
+            "ManageMessages",
+            "PinMessages",
+            "SendPolls",
+            "CreatePublicThreads",
+            "CreatePrivateThreads",
+            "ManageThreads",
+            "UseApplicationCommands",
+            "UseExternalApps",
+            "UseEmbeddedActivities",
+            "Connect",
+            "Speak",
+            "Stream",
+            "UseVAD",
+            "PrioritySpeaker",
+            "MuteMembers",
+            "DeafenMembers",
+            "MoveMembers",
+            "UseSoundboard",
+            "UseExternalSounds",
+            "SetVoiceChannelStatus",
+            "RequestToSpeak",
+            "CreateEvents",
+            "ManageEvents"
+          ]
+        }
+      ]
     },
     {
       "key": "category-07",
@@ -857,7 +1151,56 @@
         "admin": "publish",
         "moderator": "inherit",
         "attendant": "publish"
-      }
+      },
+      "permissionOverrides": [
+        {
+          "role": "everyone",
+          "allow": [
+            "ViewChannel",
+            "ReadMessageHistory",
+            "AddReactions",
+            "AttachFiles",
+            "EmbedLinks",
+            "UseExternalEmojis",
+            "UseExternalStickers",
+            "BypassSlowmode",
+            "SendTTSMessages",
+            "SendVoiceMessages",
+            "SendMessagesInThreads"
+          ],
+          "deny": [
+            "ManageChannels",
+            "ManageRoles",
+            "ManageWebhooks",
+            "CreateInstantInvite",
+            "SendMessages",
+            "MentionEveryone",
+            "ManageMessages",
+            "PinMessages",
+            "SendPolls",
+            "CreatePublicThreads",
+            "CreatePrivateThreads",
+            "ManageThreads",
+            "UseApplicationCommands",
+            "UseExternalApps",
+            "UseEmbeddedActivities",
+            "Connect",
+            "Speak",
+            "Stream",
+            "UseVAD",
+            "PrioritySpeaker",
+            "MuteMembers",
+            "DeafenMembers",
+            "MoveMembers",
+            "UseSoundboard",
+            "UseExternalSounds",
+            "SetVoiceChannelStatus",
+            "RequestToSpeak",
+            "CreateEvents",
+            "ManageEvents"
+          ]
+        }
+      ]
     },
     {
       "key": "category-08",
@@ -888,7 +1231,56 @@
         "admin": "publish",
         "moderator": "inherit",
         "attendant": "publish"
-      }
+      },
+      "permissionOverrides": [
+        {
+          "role": "everyone",
+          "allow": [
+            "ViewChannel",
+            "ReadMessageHistory",
+            "AddReactions",
+            "AttachFiles",
+            "EmbedLinks",
+            "UseExternalEmojis",
+            "UseExternalStickers",
+            "BypassSlowmode",
+            "SendTTSMessages",
+            "SendVoiceMessages",
+            "SendMessagesInThreads"
+          ],
+          "deny": [
+            "ManageChannels",
+            "ManageRoles",
+            "ManageWebhooks",
+            "CreateInstantInvite",
+            "SendMessages",
+            "MentionEveryone",
+            "ManageMessages",
+            "PinMessages",
+            "SendPolls",
+            "CreatePublicThreads",
+            "CreatePrivateThreads",
+            "ManageThreads",
+            "UseApplicationCommands",
+            "UseExternalApps",
+            "UseEmbeddedActivities",
+            "Connect",
+            "Speak",
+            "Stream",
+            "UseVAD",
+            "PrioritySpeaker",
+            "MuteMembers",
+            "DeafenMembers",
+            "MoveMembers",
+            "UseSoundboard",
+            "UseExternalSounds",
+            "SetVoiceChannelStatus",
+            "RequestToSpeak",
+            "CreateEvents",
+            "ManageEvents"
+          ]
+        }
+      ]
     },
     {
       "key": "category-11",
@@ -913,7 +1305,56 @@
         "admin": "publish",
         "moderator": "inherit",
         "attendant": "publish"
-      }
+      },
+      "permissionOverrides": [
+        {
+          "role": "everyone",
+          "allow": [
+            "ViewChannel",
+            "ReadMessageHistory",
+            "AddReactions",
+            "AttachFiles",
+            "EmbedLinks",
+            "UseExternalEmojis",
+            "UseExternalStickers",
+            "BypassSlowmode",
+            "SendTTSMessages",
+            "SendVoiceMessages",
+            "SendMessagesInThreads"
+          ],
+          "deny": [
+            "ManageChannels",
+            "ManageRoles",
+            "ManageWebhooks",
+            "CreateInstantInvite",
+            "SendMessages",
+            "MentionEveryone",
+            "ManageMessages",
+            "PinMessages",
+            "SendPolls",
+            "CreatePublicThreads",
+            "CreatePrivateThreads",
+            "ManageThreads",
+            "UseApplicationCommands",
+            "UseExternalApps",
+            "UseEmbeddedActivities",
+            "Connect",
+            "Speak",
+            "Stream",
+            "UseVAD",
+            "PrioritySpeaker",
+            "MuteMembers",
+            "DeafenMembers",
+            "MoveMembers",
+            "UseSoundboard",
+            "UseExternalSounds",
+            "SetVoiceChannelStatus",
+            "RequestToSpeak",
+            "CreateEvents",
+            "ManageEvents"
+          ]
+        }
+      ]
     },
     {
       "key": "category-13",
