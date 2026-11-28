@@ -2,7 +2,7 @@
 
 O comando `/servidor atualizar` reaproveita o configurador de categorias do projeto. Ele consulta a estrutura, apresenta uma prévia privada e aguarda a confirmação de quem abriu essa prévia. Só então aplica o lote aprovado em `server-update.json`, consultado no GitHub a cada prévia e confirmação.
 
-O lote remoto atual reorganiza as **19 categorias da Kamui** e inclui Ofertas, Cosméticos, Solicitar Estoque, Hairo, Lost, Guards, Refinement, Rui e Logs Closed. A ordem coloca Arquivos entre Registros e Monitoramento. Arquivos mantém a política privada de acesso explícito ao cargo Owner.
+O lote remoto atual inclui **20 categorias da Kamui**, começando pela ordem **Entrada → Avisos → Comunidade → Loja**. Robux e Gamepass recebem o mesmo perfil de permissões de XP, Farm e Materiais. As exceções do rascunho são aplicadas aos canais Mídia e Feedbacks. Arquivos permanece entre Registros e Monitoramento, com a política privada de acesso explícito ao cargo Owner.
 
 O manifesto também referencia Robux com Gamepass e os quatro destinos privados de tickets. Com essas áreas e o canal avulso Status da Loja, o plano remoto contém **24 categorias e 59 canais permanentes**. Tickets dinâmicos ficam fora da contagem.
 
@@ -54,7 +54,7 @@ O projeto exige Node.js 24.17.0 ou superior. O registro publica o comando soment
 
 ## Atualizar o bot já instalado no Codespace
 
-Se `/servidor atualizar` já está registrado, o lote de Combos não exige novo registro nem novas dependências. No terminal do bot, pressione **Ctrl+C** e execute, na branch `destny/estrutura-v16`:
+O lote de permissões detalhadas exige atualizar e reiniciar o código que lê o manifesto. Se `/servidor atualizar` já está registrado, não é necessário registrá-lo novamente nem instalar novas dependências. No terminal do bot, pressione **Ctrl+C** e execute, na branch `destny/estrutura-v16`:
 
 ~~~bash
 git pull --ff-only
@@ -148,6 +148,8 @@ Após uma interrupção abrupta, uma trava pode permanecer. Primeiro confirme qu
 Depois de instalar esta versão uma vez (`git pull --ff-only` e `npm start`), mudanças de estrutura não exigem novo pull ou reinício. O bot consulta `server-update.json` da branch `destny/estrutura-v16` deste repositório ao executar `/servidor atualizar` e novamente ao confirmar.
 
 Fluxo: solicite a alteração, publique o JSON revisado no GitHub, execute o comando no Discord e confirme a prévia. O arquivo contém schemaVersion, guildId, categories e categoryBatch. Mantenha as chaves existentes para preservar os IDs. O lote deve selecionar somente as categorias que realmente terão canais/configurações alterados; a ordem das categorias existentes também aparece na prévia. Não há exclusão automática.
+
+O campo opcional `permissionOverrides` aceita regras por cargo, em categorias ou canais, com listas `allow`, `deny` e, se necessário, `neutral`. A regra da categoria complementa o perfil geral, e a regra do canal ajusta só os bits indicados. `everyone` identifica o cargo padrão; as demais regras usam as chaves dos cargos já existentes. Arquivos conserva seu modo privado, e canais de ticket já abertos ficam fora do lote.
 
 O bot valida esquema, servidor, identidades únicas, tipos de canal, permissões e limites antes de usar o arquivo. Se GitHub estiver indisponível ou o arquivo for inválido, bloqueia a operação; não aplica uma cópia antiga silenciosamente. Se a revisão remota mudar após a prévia, exige nova confirmação. Configurações simultâneas ficam isoladas por interação.
 

@@ -4,6 +4,7 @@ import { mkdtemp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { config } from '../src/config/destny-store.config.js';
+import { activeConfig } from '../src/config/runtime-config.js';
 import { ServerUpdateService } from '../src/modules/discord-update/service.js';
 import { RemoteUpdateService } from '../src/modules/discord-update/remote.js';
 import { persistState } from '../src/modules/server-setup/storage.js';
@@ -80,9 +81,8 @@ function fixture(missingBatch: boolean | 'children' = false) {
 function fakeTransport(s: Snapshot, ids: Record<string, string>) {
   const calls: Call[] = [];
   const created: Json[] = [];
-  const selectedIds = new Set(config.categories.filter(category => config.categoryBatch.includes(category.key))
+  const selectedIds = () => new Set(activeConfig.categories.filter(category => activeConfig.categoryBatch.includes(category.key))
     .flatMap(category => [ids[category.key], ...category.channels.map(channel => ids[channel.key])]));
-  const plannedCategoryIds = new Set(config.categories.map(category => ids[category.key]));
   let postCount = 0;
   let failOnPost: number | undefined;
   let beforePost: (() => Promise<void>) | undefined;
@@ -107,7 +107,7 @@ function fakeTransport(s: Snapshot, ids: Record<string, string>) {
       calls.push({ method: 'POST', path, body: clone(body) });
       postCount++;
       assert.equal(path, '/guilds/' + guildId + '/channels');
-      const selected = config.categories.filter(category => config.categoryBatch.includes(category.key));
+      const selected = activeConfig.categories.filter(category => activeConfig.categoryBatch.includes(category.key));
       const category = body.type === 4
         ? selected.find(entry => entry.name === body.name)
         : selected.find(entry => ids[entry.key] === body.parent_id);
@@ -118,6 +118,7 @@ function fakeTransport(s: Snapshot, ids: Record<string, string>) {
       if (body.type !== 4) assert.ok(s.channels.some(channel => channel.id === body.parent_id && channel.type === 4));
       if (beforePost) await beforePost();
       if (postCount === failOnPost) throw new Error('Falha simulada antes da criação remota');
+      ids[entry.key] ??= String(1700000000000005000n+BigInt(postCount));
       assert.equal(s.channels.some(channel => channel.id === ids[entry.key]), false, 'Não duplicar categoria ou canal');
       const position = body.type === 4 ? s.channels.filter(channel => channel.type === 4).length
         : s.channels.filter(channel => channel.parent_id === body.parent_id && channel.type === body.type).length;
@@ -132,7 +133,7 @@ function fakeTransport(s: Snapshot, ids: Record<string, string>) {
         assert.ok(Array.isArray(body));
         for (const item of body) {
           assert.deepEqual(Object.keys(item).sort(), ['id', 'position']);
-          assert.ok(plannedCategoryIds.has(item.id) || selectedIds.has(item.id),
+          assert.ok(activeConfig.categories.some(category=>ids[category.key]===item.id) || selectedIds().has(item.id),
             'Ordenação não pode alterar tickets ou canais fora do lote');
           const channel = s.channels.find(entry => entry.id === item.id);
           assert.ok(channel);
@@ -141,7 +142,7 @@ function fakeTransport(s: Snapshot, ids: Record<string, string>) {
       } else {
         const id = path.replace('/channels/', '');
         assert.equal(path, '/channels/' + id);
-        assert.ok(selectedIds.has(id), 'Propriedades só podem mudar em elementos do lote');
+        assert.ok(selectedIds().has(id), 'Propriedades só podem mudar em elementos do lote');
         assert.equal(Array.isArray(body), false);
         const channel = s.channels.find(entry => entry.id === id);
         assert.ok(channel);
@@ -451,6 +452,13 @@ test('lote remoto reorganiza os canais aprovados reaproveitando os IDs salvos', 
   await assert.rejects(remote.preview(), /Sobrescrita preexistente fora do planejamento/);
   const chat = env.s.channels.find(channel => channel.id === env.ids['channel-03-1'])!;
   chat.permission_overwrites = chat.permission_overwrites.filter((entry: Json) => entry.id !== externalBotRoleId);
+  for (const key of ['category-robux','channel-robux-gamepass']) {
+    const target = env.s.channels.find(channel => channel.id === env.ids[key])!;
+    target.permission_overwrites = target.permission_overwrites.filter((entry: Json) => entry.id !== externalBotRoleId);
+  }
+  const gamepass = env.s.channels.find(channel => channel.id === env.ids['channel-robux-gamepass'])!;
+  gamepass.permission_overwrites[0] = access(guildId, 'publish');
+  const activeTicket = clone(env.s.channels.find(channel => channel.id === existingTicketId));
 
   const plan = await remote.preview();
   const creations = plan.actions.filter(action => action.operation === 'criar');
@@ -462,6 +470,24 @@ test('lote remoto reorganiza os canais aprovados reaproveitando os IDs salvos', 
   assert.equal(updates.filter(action => action.label === '「🌗」ɴꜰ⁄ꜰʟ').length, 2);
   assert.ok(updates.some(action => action.label === '「🔔」ᴀᴛᴜᴀʟɪᴢᴀᴄᴏᴇꜱ'
     && action.changes.parent_id === env.ids['category-02']));
-  assert.equal(plan.actions.some(action => action.label === '「🎮」ɢᴀᴍᴇᴘᴀꜱꜱ'), false);
+  assert.ok(updates.some(action => action.label === '「🎮」ɢᴀᴍᴇᴘᴀꜱꜱ' && action.changes.permission_overwrites));
   assert.deepEqual(env.mutations(), []);
+  const result = await remote.apply(plan.fingerprint, actorId);
+  assert.deepEqual(result.issues, []);
+  const channel = (key: string) => env.s.channels.find(item => item.id === env.ids[key])!;
+  const publicRule = (key: string) => channel(key).permission_overwrites.find((rule: Json)=>rule.id===guildId)!;
+  const has = (mask: string, flag: string) => (BigInt(mask) & BigInt(bits([flag]))) !== 0n;
+  assert.deepEqual(['category-01','category-02','category-03','category-04'].map(key=>channel(key).position),[0,1,2,3]);
+  assert.ok(has(publicRule('category-01').deny,'AddReactions'));
+  assert.ok(has(publicRule('channel-03-2').allow,'AttachFiles'));
+  assert.ok(has(publicRule('channel-03-2').allow,'SendMessages'));
+  assert.ok(has(publicRule('channel-03-5').deny,'SendMessages'));
+  const feedback = channel('channel-06-1');
+  const client = feedback.permission_overwrites.find((rule: Json)=>rule.id===env.ids['role-20']);
+  assert.ok(has(client.allow,'SendMessages') && has(client.allow,'AttachFiles'));
+  assert.ok(has(publicRule('channel-06-1').deny,'SendMessages'));
+  for (const key of ['category-11','category-08','category-12','channel-robux-gamepass'])
+    assert.deepEqual(channel(key).permission_overwrites,channel('category-robux').permission_overwrites);
+  assert.deepEqual(env.s.channels.find(channel => channel.id === existingTicketId), activeTicket);
+  assert.deepEqual(await remote.preview().then(p=>p.actions), []);
 });

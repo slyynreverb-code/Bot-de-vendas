@@ -11,10 +11,12 @@ test('manifesto atual é válido e não substitui cargos ou configurações glob
  assert.deepEqual(result.roles,config.roles);
  assert.deepEqual(result.guild,config.guild);
  const preserved = ['category-ticket-purchases', 'category-ticket-services', 'category-ticket-support',
-  'category-tickets', 'category-robux'];
+  'category-tickets'];
  assert.equal(result.categories.length, 24);
  assert.equal(result.categories.flatMap(category => category.channels).length + 1, 59);
  assert.deepEqual(result.categoryBatch, result.categories.map(category => category.key).filter(key => !preserved.includes(key)));
+ assert.deepEqual(result.categories.slice(0,4).map(c=>c.key),['category-01','category-02','category-03','category-04']);
+ assert.ok(result.categoryBatch.includes('category-robux'));
  for (const key of preserved) {
   const previous = config.categories.find(category => category.key === key)!;
   const current = result.categories.find(category => category.key === key)!;
@@ -27,6 +29,15 @@ test('manifesto atual é válido e não substitui cargos ou configurações glob
   assert.throws(()=>validateManifest(changed,guild));
  const invalid=structuredClone(manifest);invalid.categories[0].channels[0].type=99;
  assert.throws(()=>validateManifest(invalid,guild));
+ for(const permissionOverrides of [
+  [{role:'unknown',allow:['SendMessages'],deny:[]}],
+  [{role:'everyone',allow:['Administrator'],deny:[]}],
+  [{role:'everyone',allow:['SendMessages'],deny:['SendMessages']}],
+ ]) {
+  const changed=structuredClone(manifest);
+  changed.categories[0].channels[0].permissionOverrides=permissionOverrides;
+  assert.throws(()=>validateManifest(changed,guild));
+ }
 });
 test('configurações concorrentes permanecem isoladas durante operações assíncronas',async()=>{
  const a=validateManifest(manifest,guild), b=validateManifest(manifest,guild);

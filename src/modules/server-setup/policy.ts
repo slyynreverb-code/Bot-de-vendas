@@ -11,12 +11,27 @@ export function bits(names: string[]): string {
 }
 const read = ['ViewChannel', 'ReadMessageHistory', 'AddReactions'];
 const blocked = ['SendMessages', 'SendMessagesInThreads', 'CreatePublicThreads', 'CreatePrivateThreads', 'SendPolls'];
+export const channelPermissions = new Set([
+  ...read, ...blocked, 'ManageChannels', 'ManageRoles', 'ManageWebhooks', 'CreateInstantInvite',
+  'AttachFiles', 'EmbedLinks', 'UseExternalEmojis', 'UseExternalStickers', 'MentionEveryone',
+  'ManageMessages', 'PinMessages', 'BypassSlowmode', 'SendTTSMessages', 'SendVoiceMessages', 'ManageThreads',
+  'UseApplicationCommands', 'UseExternalApps', 'UseEmbeddedActivities', 'Connect', 'Speak', 'Stream',
+  'UseVAD', 'PrioritySpeaker', 'MuteMembers', 'DeafenMembers', 'MoveMembers', 'UseSoundboard',
+  'UseExternalSounds', 'SetVoiceChannelStatus', 'RequestToSpeak', 'CreateEvents', 'ManageEvents',
+]);
+export interface PermissionOverride {
+  role: string;
+  allow: string[];
+  deny: string[];
+  neutral?: string[];
+}
 export function access(id: string, mode: string): Json {
   const allow = mode === 'hidden' ? [] : mode === 'publish' ? [...read, 'SendMessages'] : read;
   const deny = mode === 'hidden' ? ['ViewChannel', ...blocked] : mode === 'read' ? blocked : [];
   return { id, type: 0, allow: bits(allow), deny: bits(deny) };
 }
-export function overwrites(category: Json | undefined, ids: Record<string, string>, guildId: string, polls = false): Json[] {
+export function overwrites(category: Json | undefined, ids: Record<string, string>, guildId: string,
+  polls = false, channelRules: PermissionOverride[] = []): Json[] {
   const result = [access(guildId, polls ? 'read' : category?.access ?? 'read')];
   if (category?.ownerOnly) {
     // Administrator and the actual server owner always bypass overwrites in Discord.
@@ -28,11 +43,27 @@ export function overwrites(category: Json | undefined, ids: Record<string, strin
       const mode = polls ? name === 'admin' ? 'publish' : 'read' : category.staff[name];
       if (mode !== 'inherit') result.push(access(ids[key], mode));
     }
-    if (polls) {
-      const admin = result.find(o => o.id === ids['role-3'])!;
-      admin.allow = bits([...read, 'SendMessages', 'SendPolls']);
-    }
   }
+  function merge(rule: PermissionOverride) {
+    const id = rule.role === 'everyone' ? guildId : ids[rule.role];
+    if (!id) throw new Error('Cargo de permissão não encontrado: ' + rule.role);
+    let item = result.find(overwrite => overwrite.id === id);
+    if (!item) {
+      item = { id, type: 0, allow: '0', deny: '0' };
+      result.push(item);
+    }
+    const allow = BigInt(bits(rule.allow));
+    const deny = BigInt(bits(rule.deny));
+    const set = allow | deny | BigInt(bits(rule.neutral ?? []));
+    item.allow = ((BigInt(item.allow) & ~set) | allow).toString();
+    item.deny = ((BigInt(item.deny) & ~set) | deny).toString();
+  }
+  for (const rule of category?.permissionOverrides ?? []) merge(rule);
+  if (polls && category) {
+    merge({ role: 'everyone', allow: [], deny: blocked });
+    merge({ role: 'role-3', allow: ['SendPolls'], deny: [] });
+  }
+  for (const rule of channelRules) merge(rule);
   return result;
 }
 export function equal(a: any, b: any): boolean {

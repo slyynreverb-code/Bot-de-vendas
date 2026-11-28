@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { config } from '../../config/destny-store.config.js';
 import { withConfiguration } from '../../config/runtime-config.js';
 import type { Transport } from '../server-setup/engine.js';
+import { channelPermissions } from '../server-setup/policy.js';
 import { ServerUpdateService, UpdateError, type UpdateServiceOptions } from './service.js';
 
 export const manifestUrl = 'https://raw.githubusercontent.com/slyynreverb-code/Bot-de-vendas/destny/estrutura-v16/server-update.json';
@@ -11,6 +12,22 @@ function keys(value: any, allowed: string[]) {
   if (!record(value) || Object.keys(value).some(key => !allowed.includes(key))) throw fail();
 }
 function text(value: any, max: number) { return typeof value === 'string' && value.length > 0 && value.length <= max; }
+const roleKeys = new Set(['everyone', ...config.roles.map(role => role.key)]);
+
+function validateOverrides(value: any): void {
+  if (value === undefined) return;
+  if (!Array.isArray(value) || value.length > roleKeys.size) throw fail();
+  const seen = new Set<string>();
+  for (const rule of value) {
+    keys(rule, ['role', 'allow', 'deny', 'neutral']);
+    if (!roleKeys.has(rule.role) || seen.has(rule.role)) throw fail();
+    seen.add(rule.role);
+    const masks = [rule.allow, rule.deny, rule.neutral === undefined ? [] : rule.neutral];
+    if (masks.some(mask => !Array.isArray(mask) || mask.length > channelPermissions.size)) throw fail();
+    const all = masks.flat();
+    if (!all.length || new Set(all).size !== all.length || all.some(name => !channelPermissions.has(name))) throw fail();
+  }
+}
 
 export function validateManifest(value: any, guildId: string): typeof config {
   keys(value, ['schemaVersion', 'guildId', 'categories', 'categoryBatch']);
@@ -24,21 +41,25 @@ export function validateManifest(value: any, guildId: string): typeof config {
   };
   let total = 0;
   for (const category of value.categories) {
-    keys(category, ['key', 'name', 'channels', 'position', 'access', 'staff', 'ownerOnly']);
+    keys(category, ['key', 'name', 'channels', 'position', 'access', 'staff', 'ownerOnly', 'permissionOverrides']);
     identity(category.key);
     if (!text(category.name, 100) || !Number.isInteger(category.position) || category.position < 0 ||
         !['read', 'publish', 'hidden'].includes(category.access) || !Array.isArray(category.channels) ||
         category.channels.length > 50 || (category.ownerOnly !== undefined && typeof category.ownerOnly !== 'boolean')) throw fail();
     keys(category.staff, ['admin', 'moderator', 'attendant']);
     if (!['admin', 'moderator', 'attendant'].every(key => ['read', 'publish', 'hidden', 'inherit'].includes(category.staff[key]))) throw fail();
+    if (category.ownerOnly && (category.access !== 'hidden' || category.permissionOverrides !== undefined)) throw fail();
+    validateOverrides(category.permissionOverrides);
     for (const channel of category.channels) {
-      keys(channel, ['key', 'name', 'type', 'position', 'rate_limit_per_user', 'bitrate', 'user_limit', 'rtc_region', 'polls']);
+      keys(channel, ['key', 'name', 'type', 'position', 'rate_limit_per_user', 'bitrate', 'user_limit', 'rtc_region', 'polls', 'permissionOverrides']);
       identity(channel.key);
       if (!text(channel.name, 100) || ![0, 2].includes(channel.type) || !Number.isInteger(channel.position) || channel.position < 0) throw fail();
       for (const [key, max] of [['rate_limit_per_user', 21600], ['bitrate', 384000], ['user_limit', 99]] as const)
         if (channel[key] !== undefined && (!Number.isInteger(channel[key]) || channel[key] < 0 || channel[key] > max)) throw fail();
       if (channel.polls !== undefined && typeof channel.polls !== 'boolean') throw fail();
       if (channel.rtc_region !== undefined && channel.rtc_region !== null && !text(channel.rtc_region, 50)) throw fail();
+      if (category.ownerOnly && channel.permissionOverrides !== undefined) throw fail();
+      validateOverrides(channel.permissionOverrides);
     }
     total += category.channels.length;
   }

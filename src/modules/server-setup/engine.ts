@@ -1,5 +1,5 @@
 import { activeConfig as config } from '../../config/runtime-config.js';
-import { access, bits, delta, equal, overwrites, type Json } from './policy.js';
+import { access, bits, delta, equal, overwrites, type Json, type PermissionOverride } from './policy.js';
 
 export interface Transport {
   get(path: string): Promise<any>;
@@ -75,6 +75,18 @@ export function preflight(s: Snapshot, ids: Record<string, string>, categoryKeys
     }
     if (['category-04', 'category-05'].some(key => !ids[key]))
       throw new Error('O lote exige as categorias anteriores Loja e Atendimento para preservar a ordem.');
+    const selected = config.categories.filter(c => categoryKeys.includes(c.key));
+    const required = new Set<string>();
+    for (const category of selected) {
+      if (category.ownerOnly) required.add('role-1');
+      for (const item of [category, ...category.channels]) {
+        for (const { role } of ((item as Json).permissionOverrides ?? []) as PermissionOverride[])
+          if (role !== 'everyone') required.add(role);
+      }
+    }
+    for (const role of required) {
+      if (!ids[role]) throw new Error('O lote exige o cargo já configurado: ' + config.roles.find(r => r.key === role)!.name);
+    }
   }
   if (!s.user.bot) throw new Error('Somente token de bot é permitido.');
   const memberRoles = s.roles.filter(r => s.member.roles.includes(r.id));
@@ -103,7 +115,7 @@ export function roleBody(r: Json): Json {
 }
 export function channelBody(c: Json, category: Json | undefined, ids: Record<string, string>, guildId: string): Json {
   const body: Json = { name: c.name, type: c.type, parent_id: category ? ids[category.key] : null,
-    permission_overwrites: overwrites(category, ids, guildId, c.polls === true) };
+    permission_overwrites: overwrites(category, ids, guildId, c.polls === true, c.permissionOverrides) };
   for (const key of ['rate_limit_per_user', 'bitrate', 'user_limit', 'rtc_region'])
     if (key in c) body[key] = c[key];
   return body;
