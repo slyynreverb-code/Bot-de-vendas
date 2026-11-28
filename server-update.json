@@ -248,14 +248,14 @@
       "name": "💎・𝖬𝖠𝖳𝖤𝖱𝖨𝖠𝖨𝖲",
       "channels": [
         {
-          "key": "channel-12-1",
-          "name": "「🪨」ᴏʀᴇꜱ",
+          "key": "channel-rui",
           "type": 0,
+          "name": "「🕷️」ʀᴜɪ",
           "position": 0
         },
         {
-          "key": "channel-12-2",
-          "name": "「💰」ᴍᴏɴᴇʏ",
+          "key": "channel-12-1",
+          "name": "「🪨」ᴏʀᴇꜱ",
           "type": 0,
           "position": 1
         },
@@ -266,21 +266,21 @@
           "position": 2
         },
         {
-          "key": "channel-12-4",
-          "name": "「🛡️」ɢᴜᴀʀᴅꜱ",
-          "type": 0,
-          "position": 3
-        },
-        {
           "key": "channel-refinement-ready",
           "type": 0,
           "name": "「🔨」ʀᴇꜰɪɴᴇᴍᴇɴᴛ",
+          "position": 3
+        },
+        {
+          "key": "channel-12-4",
+          "name": "「🛡️」ɢᴜᴀʀᴅꜱ",
+          "type": 0,
           "position": 4
         },
         {
-          "key": "channel-rui",
+          "key": "channel-12-2",
+          "name": "「💰」ᴍᴏɴᴇʏ",
           "type": 0,
-          "name": "「🕷️」ʀᴜɪ",
           "position": 5
         }
       ],
@@ -297,14 +297,14 @@
       "name": "🗡️・𝖠𝖱𝖬𝖠𝖲",
       "channels": [
         {
-          "key": "channel-09-2",
-          "name": "「⚒️」ᴅᴀᴍᴀꜱᴄᴜꜱ",
+          "key": "channel-09-3",
+          "name": "「🌗」ɴꜰ⁄ꜰʟ",
           "type": 0,
           "position": 0
         },
         {
-          "key": "channel-09-3",
-          "name": "「🌗」ɴꜰ⁄ꜰʟ",
+          "key": "channel-09-2",
+          "name": "「⚒️」ᴅᴀᴍᴀꜱᴄᴜꜱ",
           "type": 0,
           "position": 1
         }
@@ -322,15 +322,15 @@
       "name": "🎭・𝖠𝖢𝖤𝖲𝖲𝖮𝖱𝖨𝖮𝖲",
       "channels": [
         {
-          "key": "channel-accessories-lost",
-          "type": 0,
-          "name": "「🏮」ʟᴏꜱᴛ",
-          "position": 0
-        },
-        {
           "key": "channel-10-2",
           "name": "「🌗」ɴꜰ⁄ꜰʟ",
           "type": 0,
+          "position": 0
+        },
+        {
+          "key": "channel-accessories-lost",
+          "type": 0,
+          "name": "「🏮」ʟᴏꜱᴛ",
           "position": 1
         }
       ],
@@ -353,21 +353,21 @@
       "name": "🎨・𝖢𝖮𝖲𝖬𝖤𝖳𝖨𝖢𝖮𝖲",
       "channels": [
         {
+          "key": "channel-cosmetics-halloween",
+          "type": 0,
+          "name": "「🎃」ʜᴀʟʟᴏᴡᴇᴇɴ",
+          "position": 0
+        },
+        {
           "key": "channel-cosmetics-bleach",
           "type": 0,
           "name": "「🗡️」ʙʟᴇᴀᴄʜ",
-          "position": 0
+          "position": 1
         },
         {
           "key": "channel-cosmetics-black-clover",
           "type": 0,
           "name": "「🍀」ʙʟᴀᴄᴋ-ᴄʟᴏᴠᴇʀ",
-          "position": 1
-        },
-        {
-          "key": "channel-cosmetics-halloween",
-          "type": 0,
-          "name": "「🎃」ʜᴀʟʟᴏᴡᴇᴇɴ",
           "position": 2
         },
         {
@@ -415,15 +415,15 @@
           "position": 0
         },
         {
-          "key": "channel-08-2",
-          "name": "「❄️」ʏᴇᴛɪ",
-          "type": 0,
-          "position": 1
-        },
-        {
           "key": "channel-farm-hairo",
           "type": 0,
           "name": "「🐺」ʜᴀɪʀᴏ",
+          "position": 1
+        },
+        {
+          "key": "channel-08-2",
+          "name": "「❄️」ʏᴇᴛɪ",
+          "type": 0,
           "position": 2
         }
       ],
