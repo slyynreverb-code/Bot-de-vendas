@@ -459,7 +459,7 @@ test('lote remoto reorganiza os canais aprovados reaproveitando os IDs salvos', 
   assert.equal(creations.length, 12);
   const updates = plan.actions.filter(action => action.operation === 'atualizar');
   assert.ok(updates.some(action => action.label === '「🛡️」ɢᴜᴀʀᴅꜱ'));
-  assert.equal(updates.filter(action => action.label === '「🌗」ɴꜰ/ꜰʟ').length, 2);
+  assert.equal(updates.filter(action => action.label === '「🌗」ɴꜰ⧸ꜰʟ').length, 2);
   assert.ok(updates.some(action => action.label === '「🔔」ᴀᴛᴜᴀʟɪᴢᴀᴄᴏᴇꜱ'
     && action.changes.parent_id === env.ids['category-02']));
   assert.equal(plan.actions.some(action => action.label === '「🎮」ɢᴀᴍᴇᴘᴀꜱꜱ'), false);
