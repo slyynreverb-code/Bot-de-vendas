@@ -5,6 +5,8 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { config } from '../src/config/destny-store.config.js';
 import { ServerUpdateService } from '../src/modules/discord-update/service.js';
+import { RemoteUpdateService } from '../src/modules/discord-update/remote.js';
+import { persistState } from '../src/modules/server-setup/storage.js';
 import { channelBody, roleBody, type Snapshot, type Transport } from '../src/modules/server-setup/engine.js';
 import { access, bits, overwrites, type Json } from '../src/modules/server-setup/policy.js';
 
@@ -437,4 +439,29 @@ test('configuração recebida permite prever canal novo sem reiniciar o código 
   assert.ok(plan.actions.some(action=>action.operation==='criar'&&action.label==='「✨」novidade-remota'));
   assert.equal(config.categories.find(category=>category.key==='category-combos')!.channels.length,3);
   assert.deepEqual(env.mutations(),[]);
+});
+
+
+test('lote remoto reorganiza os canais aprovados reaproveitando os IDs salvos', async t => {
+  const env = await environment(t);
+  await persistState(guildId, env.ids, env.options.stateDir);
+  const manifest = await readFile('server-update.json', 'utf8');
+  const remote = new RemoteUpdateService(env.api, guildId, env.options, async () => new Response(manifest));
+
+  await assert.rejects(remote.preview(), /Sobrescrita preexistente fora do planejamento/);
+  const chat = env.s.channels.find(channel => channel.id === env.ids['channel-03-1'])!;
+  chat.permission_overwrites = chat.permission_overwrites.filter((entry: Json) => entry.id !== externalBotRoleId);
+
+  const plan = await remote.preview();
+  const creations = plan.actions.filter(action => action.operation === 'criar');
+  assert.ok(creations.some(action => action.label === '「📥」ꜱᴏʟɪᴄɪᴛᴀʀ-ᴇꜱᴛᴏqᴜᴇ'));
+  assert.ok(creations.some(action => action.label === '「🔨」ʀᴇꜰɪɴᴇᴍᴇɴᴛ'));
+  assert.equal(creations.length, 12);
+  const updates = plan.actions.filter(action => action.operation === 'atualizar');
+  assert.ok(updates.some(action => action.label === '「🛡️」ɢᴜᴀʀᴅꜱ'));
+  assert.equal(updates.filter(action => action.label === '「🌗」ɴꜰ/ꜰʟ').length, 2);
+  assert.ok(updates.some(action => action.label === '「🔔」ᴀᴛᴜᴀʟɪᴢᴀᴄᴏᴇꜱ'
+    && action.changes.parent_id === env.ids['category-02']));
+  assert.equal(plan.actions.some(action => action.label === '「🎮」ɢᴀᴍᴇᴘᴀꜱꜱ'), false);
+  assert.deepEqual(env.mutations(), []);
 });

@@ -10,7 +10,19 @@ test('manifesto atual é válido e não substitui cargos ou configurações glob
  const result=validateManifest(manifest,guild);
  assert.deepEqual(result.roles,config.roles);
  assert.deepEqual(result.guild,config.guild);
- assert.deepEqual(result.categoryBatch,['category-combos']);
+ const preserved = ['category-ticket-purchases', 'category-ticket-services', 'category-ticket-support',
+  'category-tickets', 'category-robux'];
+ assert.equal(result.categories.length, 24);
+ assert.equal(result.categories.flatMap(category => category.channels).length + 1, 59);
+ assert.deepEqual(result.categoryBatch, result.categories.map(category => category.key).filter(key => !preserved.includes(key)));
+ for (const key of preserved) {
+  const previous = config.categories.find(category => category.key === key)!;
+  const current = result.categories.find(category => category.key === key)!;
+  assert.deepEqual(current, { ...previous, position: current.position });
+ }
+ const files = result.categories.find(category => category.key === 'category-archives')!;
+ assert.equal(files.ownerOnly, true);
+ assert.equal(files.access, 'hidden');
  for(const changed of [{...manifest,guildId:'wrong'},{...manifest,roles:[]},{...manifest,categoryBatch:['unknown']},{...manifest,categories:[manifest.categories[0],manifest.categories[0]]}])
   assert.throws(()=>validateManifest(changed,guild));
  const invalid=structuredClone(manifest);invalid.categories[0].channels[0].type=99;

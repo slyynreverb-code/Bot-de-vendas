@@ -1,6 +1,6 @@
 # KAMUI — configurador do servidor e comando administrativo
 
-Projeto modular com o mesmo aplicativo e token do bot já criado. O planejamento atual contém 22 categorias, 53 canais permanentes e 26 cargos. O configurador pelo terminal continua disponível e encerra ao terminar. O módulo `/servidor atualizar` mantém o bot conectado para apresentar uma prévia privada e aplicar o lote de categorias aprovado, após confirmação no Discord.
+Projeto modular com o mesmo aplicativo e token do bot já criado. A configuração remota atual contempla 24 categorias, 59 canais permanentes e 26 cargos. O configurador pelo terminal continua disponível e encerra ao terminar. O módulo `/servidor atualizar` mantém o bot conectado para apresentar uma prévia privada e aplicar o lote de categorias aprovado, após confirmação no Discord.
 
 Não implementa vendas, pagamentos, carrinho ou automação de tickets. O comando administrativo preserva o nome atual do servidor e as configurações fora do lote. As instruções de ativação estão em [Comando de atualização no Discord](#comando-de-atualização-no-discord) e no [guia completo](docs/discord-update.md).
 
@@ -122,7 +122,7 @@ Antes dos três canais de Combos, o planejamento continha **22 categorias, 50 ca
 
 Esses destinos e os tickets existentes ficam fora do lote atual de Combos; suas configurações não são reaplicadas por ele.
 
-## Lote atual: Combos e ordem dos produtos
+## Histórico de Combos e ordem dos produtos
 
 `config.categoryBatch` contém somente `category-combos`. O lote cria ou atualiza a categoria `🔥 • 𝗖𝗢𝗠𝗕𝗢𝗦` e seus três canais de texto:
 
@@ -140,7 +140,9 @@ O lote exige os cargos da equipe e as categorias Loja/Atendimento existentes. Ou
 
 ## Comando de atualização no Discord
 
-O comando `/servidor atualizar` usa exclusivamente o lote definido em `config.categoryBatch`. Nesta versão, ele prepara os **três canais de Combos** e a ordem **Robux → Combos → Contas**, conforme o lote atual descrito acima.
+O comando `/servidor atualizar` lê o lote de `server-update.json`. O lote remoto atual reorganiza as **19 categorias da loja**. O manifesto também referencia Robux e os quatro destinos de tickets para preservar sua presença na ordem geral. O canal Gamepass e os tickets ficam fora das alterações de nome, conteúdo e permissões.
+
+Em Armas e Acessórios, os canais Nightfall existentes fornecem os IDs para NF/FL. Os canais Base e Firstlight anteriores ficam fora do plano e continuam disponíveis para preservar o histórico. O relatório da prévia deve mostrar reuso dos canais renomeados ou movidos. O diretório persistente `.state/` guarda os IDs usados nesse reuso.
 
 Pode usar o comando quem for o dono real do servidor, tiver o cargo Owner identificado pelo ID aprovado ou possuir a permissão nativa **Administrator**. O ID de Owner vem de `DISCORD_OWNER_ROLE_ID`, quando configurado, ou de `role-1` no arquivo `.state/ID_DO_SERVIDOR.json`. Nomes de cargos não concedem autorização. O comando confere o acesso novamente ao clicar em Aplicar.
 

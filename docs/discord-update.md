@@ -2,17 +2,11 @@
 
 O comando `/servidor atualizar` reaproveita o configurador de categorias do projeto. Ele consulta a estrutura, apresenta uma prévia privada e aguarda a confirmação de quem abriu essa prévia. Só então aplica o lote aprovado em `server-update.json`, consultado no GitHub a cada prévia e confirmação.
 
-O lote atual contém somente **Combos** (`config.categoryBatch = ['category-combos']`) e prepara estes três canais de texto:
+O lote remoto atual reorganiza as **19 categorias da Kamui** e inclui Ofertas, Cosméticos, Solicitar Estoque, Hairo, Lost, Guards, Refinement, Rui e Logs Closed. A ordem coloca Arquivos entre Registros e Monitoramento. Arquivos mantém a política privada de acesso explícito ao cargo Owner.
 
-- `「📈」ᴇᴠᴏʟᴜᴄᴀᴏ`: combos de level e maestria.
-- `「⚔️」ᴇqᴜɪᴘᴀᴍᴇɴᴛᴏꜱ`: combos de armas e acessórios.
-- `「👹」ꜰᴀʀᴍ`: pacotes de farm de chefes, Yetis e materiais.
+O manifesto também referencia Robux com Gamepass e os quatro destinos privados de tickets. Com essas áreas e o canal avulso Status da Loja, o plano remoto contém **24 categorias e 59 canais permanentes**. Tickets dinâmicos ficam fora da contagem.
 
-A sequência da área de produtos será **Robux → Combos → Contas**, imediatamente após Avaliações. Robux e Contas mantêm suas identidades e recebem apenas o ajuste de posição. A ordenação das categorias planejadas presentes aparece na prévia.
-
-O comando não executa a aplicação completa do V16: preserva o nome KAMUI, cargos, AutoMod, Gamepass, tickets e as configurações de categorias/canais fora de Combos. Não exclui canais nem conteúdos, não transfere tickets e não configura o Ticket King. Os novos canais são criados vazios, sem painéis ou mensagens de venda.
-
-O planejamento passa a **22 categorias, 53 canais permanentes e 26 cargos**, incluindo o canal avulso de status e excluindo tickets dinâmicos. Essa é a configuração preparada no projeto; a criação no Discord acontece somente depois de confirmar a prévia.
+A atualização usa os IDs persistidos em `.state/` para mover ou renomear canais com seu histórico. Confirme na prévia se os canais existentes aparecem como ajustes, especialmente Nightfall → NF/FL, Refinement → Guards e Atualizações → Avisos. Os canais antigos Base e Firstlight ficam fora do lote, preservando seu conteúdo. A aplicação mantém o escopo em categorias e canais, sem reaplicar o nome do servidor, os cargos ou o AutoMod.
 
 ## Variáveis de ambiente
 
@@ -159,4 +153,4 @@ O bot valida esquema, servidor, identidades únicas, tipos de canal, permissões
 
 A origem remota é fixa neste repositório público, sem envio do token Discord ao GitHub. O arquivo não aceita código, tokens, cargos, nome do servidor ou AutoMod. Nunca coloque secrets nele. Atualizações do programa e novas funcionalidades ainda precisam de publicação/reinício; este fluxo automatiza categorias, canais e organização enquanto o bot estiver online. Codespaces suspenso continua deixando o bot offline.
 
-O configurador legado pelo terminal continua usando `src/config/destny-store.config.ts`; `/servidor atualizar` usa o JSON remoto. Para manter ambas as formas alinhadas, atualize também a configuração local ao publicar mudanças de estrutura.
+O configurador legado pelo terminal continua usando `src/config/destny-store.config.ts`; `/servidor atualizar` usa o JSON remoto. Use o comando do Discord para o layout remoto descrito neste guia.
