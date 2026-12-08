@@ -1,0 +1,1501 @@
+{
+  "schemaVersion": 1,
+  "guildId": "1566968913449848984",
+  "categories": [
+    {
+      "key": "category-01",
+      "name": "🚪・𝖤𝖭𝖳𝖱𝖠𝖣𝖠",
+      "channels": [
+        {
+          "key": "channel-01-1",
+          "name": "「👋」ʙᴏᴀꜱ-ᴠɪɴᴅᴀꜱ",
+          "type": 0,
+          "position": 0
+        },
+        {
+          "key": "channel-01-2",
+          "name": "「📜」ʀᴇɢʀᴀꜱ",
+          "type": 0,
+          "position": 1
+        }
+      ],
+      "position": 1,
+      "access": "read",
+      "staff": {
+        "admin": "inherit",
+        "moderator": "inherit",
+        "attendant": "inherit"
+      },
+      "permissionOverrides": [
+        {
+          "role": "everyone",
+          "allow": [
+            "ViewChannel",
+            "ReadMessageHistory"
+          ],
+          "deny": [
+            "ManageChannels",
+            "ManageRoles",
+            "ManageWebhooks",
+            "CreateInstantInvite",
+            "SendMessages",
+            "AddReactions",
+            "AttachFiles",
+            "EmbedLinks",
+            "UseExternalEmojis",
+            "UseExternalStickers",
+            "MentionEveryone",
+            "ManageMessages",
+            "PinMessages",
+            "BypassSlowmode",
+            "SendTTSMessages",
+            "SendVoiceMessages",
+            "SendPolls",
+            "CreatePrivateThreads",
+            "CreatePublicThreads",
+            "SendMessagesInThreads",
+            "ManageThreads",
+            "UseApplicationCommands",
+            "UseExternalApps",
+            "UseEmbeddedActivities",
+            "Connect",
+            "Speak",
+            "Stream",
+            "UseVAD",
+            "PrioritySpeaker",
+            "MuteMembers",
+            "DeafenMembers",
+            "MoveMembers",
+            "UseSoundboard",
+            "UseExternalSounds",
+            "SetVoiceChannelStatus",
+            "RequestToSpeak",
+            "CreateEvents",
+            "ManageEvents"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "category-02",
+      "name": "📢・𝖠𝖵𝖨𝖲𝖮𝖲",
+      "channels": [
+        {
+          "key": "channel-02-2",
+          "name": "「📣」ᴀɴᴜɴᴄɪᴏꜱ",
+          "type": 0,
+          "position": 0
+        },
+        {
+          "key": "channel-02-1",
+          "name": "「🔔」ᴀᴛᴜᴀʟɪᴢᴀᴄᴏᴇꜱ",
+          "type": 0,
+          "position": 1
+        },
+        {
+          "key": "channel-02-4",
+          "name": "「📬」ɴᴏᴛɪꜰɪᴄᴀᴄᴏᴇꜱ",
+          "type": 0,
+          "position": 2
+        }
+      ],
+      "position": 2,
+      "access": "read",
+      "staff": {
+        "admin": "publish",
+        "moderator": "inherit",
+        "attendant": "inherit"
+      },
+      "permissionOverrides": [
+        {
+          "role": "everyone",
+          "allow": [
+            "ViewChannel",
+            "ReadMessageHistory"
+          ],
+          "deny": [
+            "ManageChannels",
+            "ManageRoles",
+            "ManageWebhooks",
+            "CreateInstantInvite",
+            "SendMessages",
+            "AddReactions",
+            "AttachFiles",
+            "EmbedLinks",
+            "UseExternalEmojis",
+            "UseExternalStickers",
+            "MentionEveryone",
+            "ManageMessages",
+            "PinMessages",
+            "BypassSlowmode",
+            "SendTTSMessages",
+            "SendVoiceMessages",
+            "SendPolls",
+            "CreatePublicThreads",
+            "CreatePrivateThreads",
+            "SendMessagesInThreads",
+            "ManageThreads",
+            "UseApplicationCommands",
+            "UseExternalApps",
+            "UseEmbeddedActivities",
+            "Connect",
+            "Speak",
+            "Stream",
+            "UseVAD",
+            "PrioritySpeaker",
+            "MuteMembers",
+            "DeafenMembers",
+            "MoveMembers",
+            "UseSoundboard",
+            "UseExternalSounds",
+            "SetVoiceChannelStatus",
+            "RequestToSpeak",
+            "CreateEvents",
+            "ManageEvents"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "category-03",
+      "name": "🌙・𝖢𝖮𝖬𝖴𝖭𝖨𝖣𝖠𝖣𝖤",
+      "channels": [
+        {
+          "key": "channel-03-1",
+          "name": "「💬」ᴄʜᴀᴛ",
+          "type": 0,
+          "position": 0,
+          "rate_limit_per_user": 5
+        },
+        {
+          "key": "channel-03-2",
+          "name": "「📸」ᴍɪᴅɪᴀ",
+          "type": 0,
+          "position": 1,
+          "rate_limit_per_user": 0,
+          "permissionOverrides": [
+            {
+              "role": "everyone",
+              "allow": [
+                "AttachFiles"
+              ],
+              "deny": []
+            }
+          ]
+        },
+        {
+          "key": "channel-03-4",
+          "name": "「💡」ꜱᴜɢᴇꜱᴛᴏᴇꜱ",
+          "type": 0,
+          "position": 2,
+          "rate_limit_per_user": 15
+        },
+        {
+          "key": "channel-03-5",
+          "name": "「🗳️」ᴇɴqᴜᴇᴛᴇꜱ",
+          "type": 0,
+          "position": 3,
+          "rate_limit_per_user": 0,
+          "polls": true
+        },
+        {
+          "key": "channel-02-3",
+          "name": "「🔗」ᴄᴏɴᴠɪᴛᴇꜱ",
+          "type": 0,
+          "position": 4
+        },
+        {
+          "key": "channel-03-6",
+          "name": "「🔊」ɢᴇʀᴀʟ",
+          "type": 2,
+          "position": 5,
+          "bitrate": 64000,
+          "user_limit": 0,
+          "rtc_region": null
+        }
+      ],
+      "position": 3,
+      "access": "publish",
+      "staff": {
+        "admin": "publish",
+        "moderator": "publish",
+        "attendant": "inherit"
+      },
+      "permissionOverrides": [
+        {
+          "role": "everyone",
+          "allow": [
+            "ViewChannel",
+            "SendMessages",
+            "ReadMessageHistory",
+            "UseExternalEmojis",
+            "UseExternalStickers",
+            "Connect",
+            "Speak",
+            "UseVAD",
+            "RequestToSpeak"
+          ],
+          "deny": [
+            "ManageChannels",
+            "ManageRoles",
+            "ManageWebhooks",
+            "CreateInstantInvite",
+            "AddReactions",
+            "AttachFiles",
+            "EmbedLinks",
+            "MentionEveryone",
+            "ManageMessages",
+            "PinMessages",
+            "BypassSlowmode",
+            "SendTTSMessages",
+            "SendVoiceMessages",
+            "SendPolls",
+            "CreatePublicThreads",
+            "CreatePrivateThreads",
+            "SendMessagesInThreads",
+            "ManageThreads",
+            "UseApplicationCommands",
+            "UseExternalApps",
+            "UseEmbeddedActivities",
+            "Stream",
+            "PrioritySpeaker",
+            "MuteMembers",
+            "DeafenMembers",
+            "MoveMembers",
+            "UseSoundboard",
+            "UseExternalSounds",
+            "SetVoiceChannelStatus",
+            "CreateEvents",
+            "ManageEvents"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "category-04",
+      "name": "🛒・𝖫𝖮𝖩𝖠",
+      "channels": [
+        {
+          "key": "channel-04-1",
+          "name": "「📋」ᴄᴀᴛᴀʟᴏɢᴏ",
+          "type": 0,
+          "position": 0
+        },
+        {
+          "key": "channel-stock-request",
+          "type": 0,
+          "name": "「📥」ꜱᴏʟɪᴄɪᴛᴀʀ-ᴇꜱᴛᴏqᴜᴇ",
+          "position": 1
+        },
+        {
+          "key": "channel-04-2",
+          "name": "「📖」ᴄᴏᴍᴏ-ᴄᴏᴍᴘʀᴀʀ",
+          "type": 0,
+          "position": 2
+        },
+        {
+          "key": "channel-04-3",
+          "name": "「📑」ᴛᴇʀᴍᴏꜱ-ᴅᴀ-ʟᴏᴊᴀ",
+          "type": 0,
+          "position": 3
+        }
+      ],
+      "position": 4,
+      "access": "read",
+      "staff": {
+        "admin": "publish",
+        "moderator": "inherit",
+        "attendant": "publish"
+      },
+      "permissionOverrides": [
+        {
+          "role": "everyone",
+          "allow": [
+            "ViewChannel",
+            "ReadMessageHistory"
+          ],
+          "deny": [
+            "ManageChannels",
+            "ManageRoles",
+            "ManageWebhooks",
+            "CreateInstantInvite",
+            "SendMessages",
+            "AddReactions",
+            "AttachFiles",
+            "EmbedLinks",
+            "UseExternalEmojis",
+            "UseExternalStickers",
+            "MentionEveryone",
+            "ManageMessages",
+            "PinMessages",
+            "BypassSlowmode",
+            "SendTTSMessages",
+            "SendVoiceMessages",
+            "SendPolls",
+            "CreatePublicThreads",
+            "CreatePrivateThreads",
+            "SendMessagesInThreads",
+            "ManageThreads",
+            "UseApplicationCommands",
+            "UseExternalApps",
+            "UseEmbeddedActivities",
+            "Connect",
+            "Speak",
+            "Stream",
+            "PrioritySpeaker",
+            "MuteMembers",
+            "DeafenMembers",
+            "UseVAD",
+            "MoveMembers",
+            "UseSoundboard",
+            "UseExternalSounds",
+            "SetVoiceChannelStatus",
+            "RequestToSpeak",
+            "CreateEvents",
+            "ManageEvents"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "category-05",
+      "name": "🎫・𝖠𝖳𝖤𝖭𝖣𝖨𝖬𝖤𝖭𝖳𝖮",
+      "channels": [
+        {
+          "key": "channel-05-1",
+          "name": "「📩」ᴀʙʀɪʀ-ᴛɪᴄᴋᴇᴛ",
+          "type": 0,
+          "position": 0
+        },
+        {
+          "key": "channel-05-2",
+          "name": "「❓」ᴅᴜᴠɪᴅᴀꜱ-ꜰʀᴇqᴜᴇɴᴛᴇꜱ",
+          "type": 0,
+          "position": 1
+        }
+      ],
+      "position": 5,
+      "access": "read",
+      "staff": {
+        "admin": "publish",
+        "moderator": "publish",
+        "attendant": "publish"
+      },
+      "permissionOverrides": [
+        {
+          "role": "everyone",
+          "allow": [
+            "ViewChannel",
+            "ReadMessageHistory"
+          ],
+          "deny": [
+            "ManageChannels",
+            "ManageRoles",
+            "CreateInstantInvite",
+            "ManageWebhooks",
+            "SendMessages",
+            "AddReactions",
+            "AttachFiles",
+            "EmbedLinks",
+            "UseExternalEmojis",
+            "UseExternalStickers",
+            "MentionEveryone",
+            "ManageMessages",
+            "PinMessages",
+            "BypassSlowmode",
+            "SendTTSMessages",
+            "SendVoiceMessages",
+            "SendPolls",
+            "CreatePublicThreads",
+            "CreatePrivateThreads",
+            "SendMessagesInThreads",
+            "ManageThreads",
+            "UseApplicationCommands",
+            "UseExternalApps",
+            "UseEmbeddedActivities",
+            "Connect",
+            "Speak",
+            "Stream",
+            "UseVAD",
+            "PrioritySpeaker",
+            "MuteMembers",
+            "DeafenMembers",
+            "MoveMembers",
+            "UseSoundboard",
+            "UseExternalSounds",
+            "SetVoiceChannelStatus",
+            "RequestToSpeak",
+            "CreateEvents",
+            "ManageEvents"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "category-ticket-purchases",
+      "name": "💳 • 𝗖𝗢𝗠𝗣𝗥𝗔𝗦",
+      "channels": [],
+      "position": 6,
+      "access": "hidden",
+      "staff": {
+        "admin": "publish",
+        "moderator": "publish",
+        "attendant": "publish"
+      }
+    },
+    {
+      "key": "category-ticket-services",
+      "name": "📝 • 𝗦𝗘𝗥𝗩𝗜𝗖𝗢𝗦",
+      "channels": [],
+      "position": 7,
+      "access": "hidden",
+      "staff": {
+        "admin": "publish",
+        "moderator": "publish",
+        "attendant": "publish"
+      }
+    },
+    {
+      "key": "category-ticket-support",
+      "name": "🛠️ • 𝗦𝗨𝗣𝗢𝗥𝗧𝗘",
+      "channels": [],
+      "position": 8,
+      "access": "hidden",
+      "staff": {
+        "admin": "publish",
+        "moderator": "publish",
+        "attendant": "publish"
+      }
+    },
+    {
+      "key": "category-tickets",
+      "name": "🎫 • 𝗧𝗜𝗖𝗞𝗘𝗧𝗦",
+      "channels": [],
+      "position": 9,
+      "access": "hidden",
+      "staff": {
+        "admin": "publish",
+        "moderator": "publish",
+        "attendant": "publish"
+      }
+    },
+    {
+      "key": "category-offers",
+      "access": "read",
+      "staff": {
+        "admin": "publish",
+        "moderator": "inherit",
+        "attendant": "publish"
+      },
+      "name": "🏷️・𝖮𝖥𝖤𝖱𝖳𝖠𝖲",
+      "channels": [
+        {
+          "key": "channel-04-4",
+          "name": "「🏷️」ᴘʀᴏᴍᴏᴄᴏᴇꜱ",
+          "type": 0,
+          "position": 0
+        },
+        {
+          "key": "channel-04-5",
+          "name": "「🏅」ʙᴇɴᴇꜰɪᴄɪᴏꜱ",
+          "type": 0,
+          "position": 1
+        },
+        {
+          "key": "channel-03-3",
+          "name": "「🎁」ꜱᴏʀᴛᴇɪᴏꜱ",
+          "type": 0,
+          "position": 2
+        }
+      ],
+      "position": 10,
+      "permissionOverrides": [
+        {
+          "role": "everyone",
+          "allow": [
+            "ViewChannel",
+            "ReadMessageHistory"
+          ],
+          "deny": [
+            "ManageChannels",
+            "ManageRoles",
+            "ManageWebhooks",
+            "CreateInstantInvite",
+            "SendMessages",
+            "AddReactions",
+            "AttachFiles",
+            "EmbedLinks",
+            "UseExternalEmojis",
+            "UseExternalStickers",
+            "MentionEveryone",
+            "ManageMessages",
+            "PinMessages",
+            "BypassSlowmode",
+            "SendTTSMessages",
+            "SendVoiceMessages",
+            "SendPolls",
+            "CreatePublicThreads",
+            "CreatePrivateThreads",
+            "SendMessagesInThreads",
+            "ManageThreads",
+            "UseApplicationCommands",
+            "UseExternalApps",
+            "UseEmbeddedActivities",
+            "Connect",
+            "Speak",
+            "Stream",
+            "UseVAD",
+            "PrioritySpeaker",
+            "MuteMembers",
+            "DeafenMembers",
+            "MoveMembers",
+            "UseSoundboard",
+            "UseExternalSounds",
+            "SetVoiceChannelStatus",
+            "RequestToSpeak",
+            "CreateEvents",
+            "ManageEvents"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "category-06",
+      "name": "⭐・𝖠𝖵𝖠𝖫𝖨𝖠𝖢𝖮𝖤𝖲",
+      "channels": [
+        {
+          "key": "channel-06-1",
+          "name": "「💬」ꜰᴇᴇᴅʙᴀᴄᴋꜱ",
+          "type": 0,
+          "position": 0,
+          "permissionOverrides": [
+            {
+              "role": "role-20",
+              "allow": [
+                "SendMessages",
+                "AddReactions",
+                "AttachFiles",
+                "EmbedLinks",
+                "UseExternalEmojis",
+                "UseExternalStickers",
+                "BypassSlowmode"
+              ],
+              "deny": []
+            }
+          ]
+        },
+        {
+          "key": "channel-06-2",
+          "name": "「📦」ᴇɴᴛʀᴇɢᴀꜱ",
+          "type": 0,
+          "position": 1
+        }
+      ],
+      "position": 11,
+      "access": "read",
+      "staff": {
+        "admin": "publish",
+        "moderator": "inherit",
+        "attendant": "publish"
+      },
+      "permissionOverrides": [
+        {
+          "role": "everyone",
+          "allow": [
+            "ViewChannel",
+            "ReadMessageHistory"
+          ],
+          "deny": [
+            "ManageChannels",
+            "ManageRoles",
+            "ManageWebhooks",
+            "CreateInstantInvite",
+            "SendMessages",
+            "AddReactions",
+            "AttachFiles",
+            "UseExternalEmojis",
+            "UseExternalStickers",
+            "EmbedLinks",
+            "MentionEveryone",
+            "ManageMessages",
+            "BypassSlowmode",
+            "PinMessages",
+            "SendTTSMessages",
+            "SendVoiceMessages",
+            "SendPolls",
+            "CreatePublicThreads",
+            "CreatePrivateThreads",
+            "SendMessagesInThreads",
+            "ManageThreads",
+            "UseApplicationCommands",
+            "UseExternalApps",
+            "UseEmbeddedActivities",
+            "Connect",
+            "Speak",
+            "Stream",
+            "UseVAD",
+            "PrioritySpeaker",
+            "MuteMembers",
+            "DeafenMembers",
+            "MoveMembers",
+            "UseSoundboard",
+            "UseExternalSounds",
+            "SetVoiceChannelStatus",
+            "RequestToSpeak",
+            "CreateEvents",
+            "ManageEvents"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "category-robux",
+      "name": "💸 • 𝗥𝗢𝗕𝗨𝗫",
+      "channels": [
+        {
+          "key": "channel-robux-gamepass",
+          "name": "「🎮」ɢᴀᴍᴇᴘᴀꜱꜱ",
+          "type": 0,
+          "position": 0
+        }
+      ],
+      "position": 12,
+      "access": "read",
+      "staff": {
+        "admin": "publish",
+        "moderator": "inherit",
+        "attendant": "publish"
+      },
+      "permissionOverrides": [
+        {
+          "role": "everyone",
+          "allow": [
+            "ViewChannel",
+            "ReadMessageHistory",
+            "AddReactions",
+            "AttachFiles",
+            "EmbedLinks",
+            "UseExternalEmojis",
+            "UseExternalStickers",
+            "BypassSlowmode",
+            "SendTTSMessages",
+            "SendVoiceMessages",
+            "SendMessagesInThreads"
+          ],
+          "deny": [
+            "ManageChannels",
+            "ManageRoles",
+            "ManageWebhooks",
+            "CreateInstantInvite",
+            "SendMessages",
+            "MentionEveryone",
+            "ManageMessages",
+            "PinMessages",
+            "SendPolls",
+            "CreatePublicThreads",
+            "CreatePrivateThreads",
+            "ManageThreads",
+            "UseApplicationCommands",
+            "UseExternalApps",
+            "UseEmbeddedActivities",
+            "Connect",
+            "Speak",
+            "Stream",
+            "UseVAD",
+            "PrioritySpeaker",
+            "MuteMembers",
+            "DeafenMembers",
+            "MoveMembers",
+            "UseSoundboard",
+            "UseExternalSounds",
+            "SetVoiceChannelStatus",
+            "RequestToSpeak",
+            "CreateEvents",
+            "ManageEvents"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "category-combos",
+      "name": "🔥・𝖢𝖮𝖬𝖡𝖮𝖲",
+      "channels": [
+        {
+          "key": "channel-combos-evolution",
+          "name": "「📈」ᴇᴠᴏʟᴜᴄᴀᴏ",
+          "type": 0,
+          "position": 0
+        },
+        {
+          "key": "channel-combos-equipment",
+          "name": "「⚔️」ᴇqᴜɪᴘᴀᴍᴇɴᴛᴏꜱ",
+          "type": 0,
+          "position": 1
+        },
+        {
+          "key": "channel-combos-farm",
+          "name": "「👹」ꜰᴀʀᴍ",
+          "type": 0,
+          "position": 2
+        }
+      ],
+      "position": 13,
+      "access": "read",
+      "staff": {
+        "admin": "publish",
+        "moderator": "inherit",
+        "attendant": "publish"
+      },
+      "permissionOverrides": [
+        {
+          "role": "everyone",
+          "allow": [
+            "ViewChannel",
+            "ReadMessageHistory",
+            "AddReactions",
+            "AttachFiles",
+            "EmbedLinks",
+            "UseExternalEmojis",
+            "UseExternalStickers",
+            "BypassSlowmode",
+            "SendTTSMessages",
+            "SendVoiceMessages",
+            "SendMessagesInThreads"
+          ],
+          "deny": [
+            "ManageChannels",
+            "ManageRoles",
+            "ManageWebhooks",
+            "CreateInstantInvite",
+            "SendMessages",
+            "MentionEveryone",
+            "ManageMessages",
+            "PinMessages",
+            "SendPolls",
+            "CreatePublicThreads",
+            "CreatePrivateThreads",
+            "ManageThreads",
+            "UseApplicationCommands",
+            "UseExternalApps",
+            "UseEmbeddedActivities",
+            "Connect",
+            "Speak",
+            "Stream",
+            "UseVAD",
+            "PrioritySpeaker",
+            "MuteMembers",
+            "DeafenMembers",
+            "MoveMembers",
+            "UseSoundboard",
+            "UseExternalSounds",
+            "SetVoiceChannelStatus",
+            "RequestToSpeak",
+            "CreateEvents",
+            "ManageEvents"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "category-12",
+      "name": "💎・𝖬𝖠𝖳𝖤𝖱𝖨𝖠𝖨𝖲",
+      "channels": [
+        {
+          "key": "channel-rui",
+          "type": 0,
+          "name": "「🕷️」ʀᴜɪ",
+          "position": 0
+        },
+        {
+          "key": "channel-12-1",
+          "name": "「🪨」ᴏʀᴇꜱ",
+          "type": 0,
+          "position": 1
+        },
+        {
+          "key": "channel-12-3",
+          "name": "「✨」ᴍɪᴛɪᴄᴏꜱ",
+          "type": 0,
+          "position": 2
+        },
+        {
+          "key": "channel-refinement-ready",
+          "type": 0,
+          "name": "「🔨」ʀᴇꜰɪɴᴇᴍᴇɴᴛ",
+          "position": 3
+        },
+        {
+          "key": "channel-12-4",
+          "name": "「🛡️」ɢᴜᴀʀᴅꜱ",
+          "type": 0,
+          "position": 4
+        },
+        {
+          "key": "channel-12-2",
+          "name": "「💰」ᴍᴏɴᴇʏ",
+          "type": 0,
+          "position": 5
+        }
+      ],
+      "position": 14,
+      "access": "read",
+      "staff": {
+        "admin": "publish",
+        "moderator": "inherit",
+        "attendant": "publish"
+      },
+      "permissionOverrides": [
+        {
+          "role": "everyone",
+          "allow": [
+            "ViewChannel",
+            "ReadMessageHistory",
+            "AddReactions",
+            "AttachFiles",
+            "EmbedLinks",
+            "UseExternalEmojis",
+            "UseExternalStickers",
+            "BypassSlowmode",
+            "SendTTSMessages",
+            "SendVoiceMessages",
+            "SendMessagesInThreads"
+          ],
+          "deny": [
+            "ManageChannels",
+            "ManageRoles",
+            "ManageWebhooks",
+            "CreateInstantInvite",
+            "SendMessages",
+            "MentionEveryone",
+            "ManageMessages",
+            "PinMessages",
+            "SendPolls",
+            "CreatePublicThreads",
+            "CreatePrivateThreads",
+            "ManageThreads",
+            "UseApplicationCommands",
+            "UseExternalApps",
+            "UseEmbeddedActivities",
+            "Connect",
+            "Speak",
+            "Stream",
+            "UseVAD",
+            "PrioritySpeaker",
+            "MuteMembers",
+            "DeafenMembers",
+            "MoveMembers",
+            "UseSoundboard",
+            "UseExternalSounds",
+            "SetVoiceChannelStatus",
+            "RequestToSpeak",
+            "CreateEvents",
+            "ManageEvents"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "category-09",
+      "name": "🗡️・𝖠𝖱𝖬𝖠𝖲",
+      "channels": [
+        {
+          "key": "channel-09-3",
+          "name": "「🌗」ɴꜰ⁄ꜰʟ",
+          "type": 0,
+          "position": 0
+        },
+        {
+          "key": "channel-09-2",
+          "name": "「⚒️」ᴅᴀᴍᴀꜱᴄᴜꜱ",
+          "type": 0,
+          "position": 1
+        }
+      ],
+      "position": 15,
+      "access": "read",
+      "staff": {
+        "admin": "publish",
+        "moderator": "inherit",
+        "attendant": "publish"
+      },
+      "permissionOverrides": [
+        {
+          "role": "everyone",
+          "allow": [
+            "ViewChannel",
+            "ReadMessageHistory",
+            "AddReactions",
+            "AttachFiles",
+            "EmbedLinks",
+            "UseExternalEmojis",
+            "UseExternalStickers",
+            "BypassSlowmode",
+            "SendTTSMessages",
+            "SendVoiceMessages",
+            "SendMessagesInThreads"
+          ],
+          "deny": [
+            "ManageChannels",
+            "ManageRoles",
+            "ManageWebhooks",
+            "CreateInstantInvite",
+            "SendMessages",
+            "MentionEveryone",
+            "ManageMessages",
+            "PinMessages",
+            "SendPolls",
+            "CreatePublicThreads",
+            "CreatePrivateThreads",
+            "ManageThreads",
+            "UseApplicationCommands",
+            "UseExternalApps",
+            "UseEmbeddedActivities",
+            "Connect",
+            "Speak",
+            "Stream",
+            "UseVAD",
+            "PrioritySpeaker",
+            "MuteMembers",
+            "DeafenMembers",
+            "MoveMembers",
+            "UseSoundboard",
+            "UseExternalSounds",
+            "SetVoiceChannelStatus",
+            "RequestToSpeak",
+            "CreateEvents",
+            "ManageEvents"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "category-10",
+      "name": "🎭・𝖠𝖢𝖤𝖲𝖲𝖮𝖱𝖨𝖮𝖲",
+      "channels": [
+        {
+          "key": "channel-10-2",
+          "name": "「🌗」ɴꜰ⁄ꜰʟ",
+          "type": 0,
+          "position": 0
+        },
+        {
+          "key": "channel-accessories-lost",
+          "type": 0,
+          "name": "「🏮」ʟᴏꜱᴛ",
+          "position": 1
+        }
+      ],
+      "position": 16,
+      "access": "read",
+      "staff": {
+        "admin": "publish",
+        "moderator": "inherit",
+        "attendant": "publish"
+      },
+      "permissionOverrides": [
+        {
+          "role": "everyone",
+          "allow": [
+            "ViewChannel",
+            "ReadMessageHistory",
+            "AddReactions",
+            "AttachFiles",
+            "EmbedLinks",
+            "UseExternalEmojis",
+            "UseExternalStickers",
+            "BypassSlowmode",
+            "SendTTSMessages",
+            "SendVoiceMessages",
+            "SendMessagesInThreads"
+          ],
+          "deny": [
+            "ManageChannels",
+            "ManageRoles",
+            "ManageWebhooks",
+            "CreateInstantInvite",
+            "SendMessages",
+            "MentionEveryone",
+            "ManageMessages",
+            "PinMessages",
+            "SendPolls",
+            "CreatePublicThreads",
+            "CreatePrivateThreads",
+            "ManageThreads",
+            "UseApplicationCommands",
+            "UseExternalApps",
+            "UseEmbeddedActivities",
+            "Connect",
+            "Speak",
+            "Stream",
+            "UseVAD",
+            "PrioritySpeaker",
+            "MuteMembers",
+            "DeafenMembers",
+            "MoveMembers",
+            "UseSoundboard",
+            "UseExternalSounds",
+            "SetVoiceChannelStatus",
+            "RequestToSpeak",
+            "CreateEvents",
+            "ManageEvents"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "category-cosmetics",
+      "access": "read",
+      "staff": {
+        "admin": "publish",
+        "moderator": "inherit",
+        "attendant": "publish"
+      },
+      "name": "🎨・𝖢𝖮𝖲𝖬𝖤𝖳𝖨𝖢𝖮𝖲",
+      "channels": [
+        {
+          "key": "channel-cosmetics-halloween",
+          "type": 0,
+          "name": "「🎃」ʜᴀʟʟᴏᴡᴇᴇɴ",
+          "position": 0
+        },
+        {
+          "key": "channel-cosmetics-bleach",
+          "type": 0,
+          "name": "「🗡️」ʙʟᴇᴀᴄʜ",
+          "position": 1
+        },
+        {
+          "key": "channel-cosmetics-black-clover",
+          "type": 0,
+          "name": "「🍀」ʙʟᴀᴄᴋ-ᴄʟᴏᴠᴇʀ",
+          "position": 2
+        },
+        {
+          "key": "channel-cosmetics-thanksgiving",
+          "type": 0,
+          "name": "「🦃」ᴛʜᴀɴᴋꜱɢɪᴠɪɴɢ",
+          "position": 3
+        }
+      ],
+      "position": 17,
+      "permissionOverrides": [
+        {
+          "role": "everyone",
+          "allow": [
+            "ViewChannel",
+            "ReadMessageHistory",
+            "AddReactions",
+            "AttachFiles",
+            "EmbedLinks",
+            "UseExternalEmojis",
+            "UseExternalStickers",
+            "BypassSlowmode",
+            "SendTTSMessages",
+            "SendVoiceMessages",
+            "SendMessagesInThreads"
+          ],
+          "deny": [
+            "ManageChannels",
+            "ManageRoles",
+            "ManageWebhooks",
+            "CreateInstantInvite",
+            "SendMessages",
+            "MentionEveryone",
+            "ManageMessages",
+            "PinMessages",
+            "SendPolls",
+            "CreatePublicThreads",
+            "CreatePrivateThreads",
+            "ManageThreads",
+            "UseApplicationCommands",
+            "UseExternalApps",
+            "UseEmbeddedActivities",
+            "Connect",
+            "Speak",
+            "Stream",
+            "UseVAD",
+            "PrioritySpeaker",
+            "MuteMembers",
+            "DeafenMembers",
+            "MoveMembers",
+            "UseSoundboard",
+            "UseExternalSounds",
+            "SetVoiceChannelStatus",
+            "RequestToSpeak",
+            "CreateEvents",
+            "ManageEvents"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "category-07",
+      "name": "👤・𝖢𝖮𝖭𝖳𝖠𝖲",
+      "channels": [
+        {
+          "key": "channel-07-1",
+          "name": "「🛒」ᴅɪꜱᴘᴏɴɪᴠᴇɪꜱ",
+          "type": 0,
+          "position": 0
+        },
+        {
+          "key": "channel-07-2",
+          "name": "「🎨」ᴘᴇʀꜱᴏɴᴀʟɪᴢᴀᴠᴇɪꜱ",
+          "type": 0,
+          "position": 1
+        }
+      ],
+      "position": 18,
+      "access": "read",
+      "staff": {
+        "admin": "publish",
+        "moderator": "inherit",
+        "attendant": "publish"
+      },
+      "permissionOverrides": [
+        {
+          "role": "everyone",
+          "allow": [
+            "ViewChannel",
+            "ReadMessageHistory",
+            "AddReactions",
+            "AttachFiles",
+            "EmbedLinks",
+            "UseExternalEmojis",
+            "UseExternalStickers",
+            "BypassSlowmode",
+            "SendTTSMessages",
+            "SendVoiceMessages",
+            "SendMessagesInThreads"
+          ],
+          "deny": [
+            "ManageChannels",
+            "ManageRoles",
+            "ManageWebhooks",
+            "CreateInstantInvite",
+            "SendMessages",
+            "MentionEveryone",
+            "ManageMessages",
+            "PinMessages",
+            "SendPolls",
+            "CreatePublicThreads",
+            "CreatePrivateThreads",
+            "ManageThreads",
+            "UseApplicationCommands",
+            "UseExternalApps",
+            "UseEmbeddedActivities",
+            "Connect",
+            "Speak",
+            "Stream",
+            "UseVAD",
+            "PrioritySpeaker",
+            "MuteMembers",
+            "DeafenMembers",
+            "MoveMembers",
+            "UseSoundboard",
+            "UseExternalSounds",
+            "SetVoiceChannelStatus",
+            "RequestToSpeak",
+            "CreateEvents",
+            "ManageEvents"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "category-08",
+      "name": "👹・𝖥𝖠𝖱𝖬",
+      "channels": [
+        {
+          "key": "channel-08-1",
+          "name": "「⚔️」ʙᴏꜱꜱ",
+          "type": 0,
+          "position": 0
+        },
+        {
+          "key": "channel-farm-hairo",
+          "type": 0,
+          "name": "「🐺」ʜᴀɪʀᴏ",
+          "position": 1
+        },
+        {
+          "key": "channel-08-2",
+          "name": "「❄️」ʏᴇᴛɪ",
+          "type": 0,
+          "position": 2
+        }
+      ],
+      "position": 19,
+      "access": "read",
+      "staff": {
+        "admin": "publish",
+        "moderator": "inherit",
+        "attendant": "publish"
+      },
+      "permissionOverrides": [
+        {
+          "role": "everyone",
+          "allow": [
+            "ViewChannel",
+            "ReadMessageHistory",
+            "AddReactions",
+            "AttachFiles",
+            "EmbedLinks",
+            "UseExternalEmojis",
+            "UseExternalStickers",
+            "BypassSlowmode",
+            "SendTTSMessages",
+            "SendVoiceMessages",
+            "SendMessagesInThreads"
+          ],
+          "deny": [
+            "ManageChannels",
+            "ManageRoles",
+            "ManageWebhooks",
+            "CreateInstantInvite",
+            "SendMessages",
+            "MentionEveryone",
+            "ManageMessages",
+            "PinMessages",
+            "SendPolls",
+            "CreatePublicThreads",
+            "CreatePrivateThreads",
+            "ManageThreads",
+            "UseApplicationCommands",
+            "UseExternalApps",
+            "UseEmbeddedActivities",
+            "Connect",
+            "Speak",
+            "Stream",
+            "UseVAD",
+            "PrioritySpeaker",
+            "MuteMembers",
+            "DeafenMembers",
+            "MoveMembers",
+            "UseSoundboard",
+            "UseExternalSounds",
+            "SetVoiceChannelStatus",
+            "RequestToSpeak",
+            "CreateEvents",
+            "ManageEvents"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "category-11",
+      "name": "📈・𝖷𝖯",
+      "channels": [
+        {
+          "key": "channel-11-1",
+          "name": "「🎯」ᴍᴀᴇꜱᴛʀɪᴀ",
+          "type": 0,
+          "position": 0
+        },
+        {
+          "key": "channel-11-2",
+          "name": "「📊」ʟᴇᴠᴇʟ",
+          "type": 0,
+          "position": 1
+        }
+      ],
+      "position": 20,
+      "access": "read",
+      "staff": {
+        "admin": "publish",
+        "moderator": "inherit",
+        "attendant": "publish"
+      },
+      "permissionOverrides": [
+        {
+          "role": "everyone",
+          "allow": [
+            "ViewChannel",
+            "ReadMessageHistory",
+            "AddReactions",
+            "AttachFiles",
+            "EmbedLinks",
+            "UseExternalEmojis",
+            "UseExternalStickers",
+            "BypassSlowmode",
+            "SendTTSMessages",
+            "SendVoiceMessages",
+            "SendMessagesInThreads"
+          ],
+          "deny": [
+            "ManageChannels",
+            "ManageRoles",
+            "ManageWebhooks",
+            "CreateInstantInvite",
+            "SendMessages",
+            "MentionEveryone",
+            "ManageMessages",
+            "PinMessages",
+            "SendPolls",
+            "CreatePublicThreads",
+            "CreatePrivateThreads",
+            "ManageThreads",
+            "UseApplicationCommands",
+            "UseExternalApps",
+            "UseEmbeddedActivities",
+            "Connect",
+            "Speak",
+            "Stream",
+            "UseVAD",
+            "PrioritySpeaker",
+            "MuteMembers",
+            "DeafenMembers",
+            "MoveMembers",
+            "UseSoundboard",
+            "UseExternalSounds",
+            "SetVoiceChannelStatus",
+            "RequestToSpeak",
+            "CreateEvents",
+            "ManageEvents"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "category-13",
+      "name": "🛡️・𝖤𝖰𝖴𝖨𝖯𝖤",
+      "channels": [
+        {
+          "key": "channel-13-3",
+          "name": "「📋」ᴘᴇᴅɪᴅᴏꜱ",
+          "type": 0,
+          "position": 0
+        },
+        {
+          "key": "channel-13-2",
+          "name": "「💬」ᴄʜᴀᴛ-ꜱᴛᴀꜰꜰ",
+          "type": 0,
+          "position": 1
+        },
+        {
+          "key": "channel-13-1",
+          "name": "「📢」ᴀᴠɪꜱᴏꜱ-ꜱᴛᴀꜰꜰ",
+          "type": 0,
+          "position": 2
+        },
+        {
+          "key": "channel-13-4",
+          "name": "「🤖」ᴄᴏᴍᴀɴᴅᴏꜱ",
+          "type": 0,
+          "position": 3
+        }
+      ],
+      "position": 21,
+      "access": "hidden",
+      "staff": {
+        "admin": "publish",
+        "moderator": "publish",
+        "attendant": "publish"
+      }
+    },
+    {
+      "key": "category-14",
+      "name": "📁・𝖱𝖤𝖦𝖨𝖲𝖳𝖱𝖮𝖲",
+      "channels": [
+        {
+          "key": "channel-14-1",
+          "name": "「🎫」ʟᴏɢꜱ-ᴛɪᴄᴋᴇᴛꜱ",
+          "type": 0,
+          "position": 0
+        },
+        {
+          "key": "channel-logs-closed",
+          "type": 0,
+          "name": "「🎫」ʟᴏɢꜱ-ᴄʟᴏꜱᴇᴅ",
+          "position": 1
+        },
+        {
+          "key": "channel-14-2",
+          "name": "「🛡️」ʟᴏɢꜱ-ᴍᴏᴅᴇʀᴀᴄᴀᴏ",
+          "type": 0,
+          "position": 2
+        },
+        {
+          "key": "channel-14-3",
+          "name": "「📜」ʟᴏɢꜱ-ꜱᴇʀᴠɪᴅᴏʀ",
+          "type": 0,
+          "position": 3
+        }
+      ],
+      "position": 22,
+      "access": "hidden",
+      "staff": {
+        "admin": "publish",
+        "moderator": "read",
+        "attendant": "hidden"
+      }
+    },
+    {
+      "key": "category-archives",
+      "name": "📁・𝖠𝖱𝖰𝖴𝖨𝖵𝖮𝖲",
+      "channels": [
+        {
+          "key": "channel-archives-images",
+          "name": "「🖼️」ɪᴍᴀɢᴇɴꜱ",
+          "type": 0,
+          "position": 0
+        },
+        {
+          "key": "channel-archives-text",
+          "name": "「📝」ᴛᴇxᴛᴏꜱ",
+          "type": 0,
+          "position": 1
+        }
+      ],
+      "position": 23,
+      "access": "hidden",
+      "ownerOnly": true,
+      "staff": {
+        "admin": "hidden",
+        "moderator": "hidden",
+        "attendant": "hidden"
+      }
+    },
+    {
+      "key": "category-15",
+      "name": "📡・𝖬𝖮𝖭𝖨𝖳𝖮𝖱𝖠𝖬𝖤𝖭𝖳𝖮",
+      "channels": [
+        {
+          "key": "channel-15-1",
+          "name": "「📊」ᴘʀᴏɢʀᴇꜱꜱᴏ-ᴅᴀꜱ-ᴄᴏɴᴛᴀꜱ",
+          "type": 0,
+          "position": 0
+        }
+      ],
+      "position": 24,
+      "access": "hidden",
+      "staff": {
+        "admin": "publish",
+        "moderator": "hidden",
+        "attendant": "read"
+      }
+    }
+  ],
+  "categoryBatch": [
+    "category-01",
+    "category-02",
+    "category-03",
+    "category-04",
+    "category-05",
+    "category-offers",
+    "category-06",
+    "category-robux",
+    "category-combos",
+    "category-12",
+    "category-09",
+    "category-10",
+    "category-cosmetics",
+    "category-07",
+    "category-08",
+    "category-11",
+    "category-13",
+    "category-14",
+    "category-archives",
+    "category-15"
+  ]
+}
